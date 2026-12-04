@@ -55,7 +55,7 @@ const sy=1824;function socialIcon(kind,x,y){ctx.save();ctx.fillStyle='#e9c565';c
 socialIcon('snap',78,sy);ctx.fillText('almayn',116,sy);
 socialIcon('tiktok',407,sy);ctx.fillText('almasnews',445,sy);
 socialIcon('x',755,sy);ctx.fillText('naifjuhni',793,sy);ctx.restore()}
-fields.forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(id==='titleSize')document.querySelector('#titleSizeValue').value=document.querySelector('#titleSize').value;draw()}));
+fields.forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(id==='titleSize'||id==='bodySize')document.querySelector('#'+id+'Value').value=document.querySelector('#'+id).value;draw()}));
 function loadImageFile(file){if(!file||!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{hero=new Image();hero.onload=draw;hero.src=reader.result};reader.readAsDataURL(file)}document.querySelector('#image').addEventListener('change',e=>loadImageFile(e.target.files?.[0]));
 document.querySelector('#pasteImage').addEventListener('click',async()=>{try{const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);loadImageFile(new File([blob],'clipboard.png',{type}));return}}alert('لا توجد صورة في الحافظة.')}catch{alert('تعذر قراءة الحافظة. جرّب Ctrl+V أو ⌘V.')}});document.addEventListener('paste',e=>{const item=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image/'));if(item){e.preventDefault();loadImageFile(item.getAsFile())}});document.addEventListener('dragover',e=>{if([...e.dataTransfer?.types||[]].includes('Files'))e.preventDefault()});document.addEventListener('drop',e=>{if([...e.dataTransfer?.types||[]].includes('Files')){e.preventDefault();loadImageFile([...e.dataTransfer.files].find(f=>f.type.startsWith('image/')))}});
 document.querySelector('#save').addEventListener('click',async()=>{
@@ -75,6 +75,6 @@ const doc=previewWindow.document;doc.open();doc.write('<!doctype html><html lang
 setTimeout(()=>URL.revokeObjectURL(url),600000);return
 }
 const link=document.createElement('a');link.href=url;link.download=filename;link.style.display='none';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
-});document.querySelector('#reset').addEventListener('click',()=>{for(const[id,value]of Object.entries(defaults))document.getElementById(id).value=value;document.querySelector('#image').value='';hero=null;document.querySelector('#titleSizeValue').value=defaults.titleSize;draw()});draw();document.fonts.ready.then(draw);
+});document.querySelector('#reset').addEventListener('click',()=>{for(const[id,value]of Object.entries(defaults))document.getElementById(id).value=value;document.querySelector('#image').value='';hero=null;document.querySelector('#titleSizeValue').value=defaults.titleSize;document.querySelector('#bodySizeValue').value=defaults.bodySize;draw()});draw();document.fonts.ready.then(draw);
 </script>
 </body></html>
