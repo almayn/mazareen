@@ -66,8 +66,13 @@ try{const file=new File([blob],filename,{type:'image/png'});if(navigator.canShar
 }
 const url=URL.createObjectURL(blob);
 if(isAppleMobile&&previewWindow){
-const doc=previewWindow.document;doc.open();doc.write('<!doctype html><html lang="ar" dir="rtl"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حفظ الصورة</title><body style="margin:0;padding:16px;background:#101b2e;color:white;text-align:center;font:16px Arial"><p>اضغط مطولًا على الصورة ثم اختر «حفظ في الصور»</p><img src="'+url+'" style="display:block;max-width:100%;height:auto;margin:auto"><!-- Cairo typeface license and copyright:
-Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
+const doc=previewWindow.document;doc.open();doc.write('<!doctype html><html lang="ar" dir="rtl"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حفظ الصورة</title><body style="margin:0;padding:16px;background:#101b2e;color:white;text-align:center;font:16px Arial"><p>اضغط مطولًا على الصورة ثم اختر «حفظ في الصور»</p><img src="'+url+'" style="display:block;max-width:100%;height:auto;margin:auto"></body></html>');doc.close();
+setTimeout(()=>URL.revokeObjectURL(url),600000);return
+}
+const link=document.createElement('a');link.href=url;link.download=filename;link.style.display='none';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+});document.querySelector('#reset').addEventListener('click',()=>{for(const[id,value]of Object.entries(defaults))document.getElementById(id).value=value;document.querySelector('#image').value='';hero=null;document.querySelector('#titleSizeValue').value=defaults.titleSize;document.querySelector('#bodySizeValue').value=defaults.bodySize;draw()});draw();document.fonts.ready.then(draw);
+</script>
+</body><pre hidden id="cairo-font-license">Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -113,7 +118,7 @@ new environment.
 "Author" refers to any designer, engineer, programmer, technical
 writer or other person who contributed to the Font Software.
 
-PERMISSION & CONDITIONS
+PERMISSION &amp; CONDITIONS
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of the Font Software, to use, study, copy, merge, embed, modify,
 redistribute, and sell modified and unmodified copies of the Font
@@ -160,12 +165,5 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
--->
-</body></html>');doc.close();
-setTimeout(()=>URL.revokeObjectURL(url),600000);return
-}
-const link=document.createElement('a');link.href=url;link.download=filename;link.style.display='none';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
-});document.querySelector('#reset').addEventListener('click',()=>{for(const[id,value]of Object.entries(defaults))document.getElementById(id).value=value;document.querySelector('#image').value='';hero=null;document.querySelector('#titleSizeValue').value=defaults.titleSize;document.querySelector('#bodySizeValue').value=defaults.bodySize;draw()});draw();document.fonts.ready.then(draw);
-</script>
-</body></html>
+</pre>
+</html>
